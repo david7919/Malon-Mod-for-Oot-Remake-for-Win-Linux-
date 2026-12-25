@@ -1,6 +1,11 @@
 # Malon-Mod-for-Oot-Remake-for-Win-Linux-
 Risarei's Malon: Daughter of Hyrule Mod for Oot Remake
 
+<img width="1920" height="1080" alt="6b276467a2cbf" src="https://github.com/user-attachments/assets/f4fde33d-1816-4d29-9d7b-f1cfc1d7a3d5" />
+<img width="530" height="298" alt="sgi_common_thumbs_6b27646789289_530" src="https://github.com/user-attachments/assets/58065b26-a916-4e49-96d6-c31e8204afce" />
+
+
+
 Since the file is too big for github I uploaded the mod in dropbox
 https://www.dropbox.com/scl/fo/tda8tcnierlb6ihs2u1o6/AIK8qauIhAlxi-8ioe8QB3c?rlkey=yyb10sdrux5hgumyuc0kxdi8c&st=aspxlxqf&dl=0
 

@@ -39,4 +39,6 @@ I do have a precompiled version of the mod, but I dont know if I can upload it s
 
 All credits for making the mod go to risarei on gamebanana
 
+if you want any changes to this repo or want it taken off open an issue
+
 I only ported the mod to linux by modifying the code as gpt told me

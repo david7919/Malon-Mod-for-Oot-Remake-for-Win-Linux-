@@ -10,6 +10,14 @@ For Windows: download the linux zip and the windows files and read win11 instruc
 For Linux (only cachyos tested): download the linux zip and reaf start here.txt for instructions.
 Note: the instructions ask you to download programs/dependencies for windows, just download the respective linux versions of those programs/dependencies (ask gpt, it will tell you)
 
+
+Dependencies you need to install: 
+python 3.14 or newer
+numpy
+zstandard
+development stuff (look into chat with gpt for now)
+
+
 I might add more detailed instructions later on though gpt should be able to answer all you questions with enough context, for now if youre stuck: read all instructions, if youre still stuck read through chat wth gpt.txt
 
 I only tested this with longshot, should work with the other major options to play the game though.

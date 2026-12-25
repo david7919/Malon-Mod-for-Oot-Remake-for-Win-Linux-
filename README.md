@@ -10,6 +10,10 @@ For Windows: download the linux zip and the windows files and read the start her
 For Linux (only cachyos tested): download the linux zip and reaf start here.txt for instructions.
 Note: the instructions ask you to download programs/dependencies for windows, just download the respective linux versions of those programs/dependencies (ask gpt, it will tell you)
 
+I only tested this with longshot, should work with the other major options to play the game though.
+
+Known issues: for linux, after the mod is compiled the "show zip" button is not working, just open a file manager and look for the compiled files yourself
+
 All credits for making the mod go to risarei on gamebanana
 
 I only ported the mod to linux by modifying the code as gpt told me

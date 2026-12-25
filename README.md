@@ -3,3 +3,11 @@ Risarei's Malon: Daughter of Hyrule Mod for Oot Remake
 
 Since the file is too big for I uploaded the mod in dropbox
 https://www.dropbox.com/scl/fo/tda8tcnierlb6ihs2u1o6/AIK8qauIhAlxi-8ioe8QB3c?rlkey=yyb10sdrux5hgumyuc0kxdi8c&st=aspxlxqf&dl=0
+
+For Windows: download the linux zip and the windows files and read the start here.txt included in the zip for instructions
+
+For Linux (only cachyos tested): download the linux zip and reaf start here.txt for instructions.
+Note: the instructions ask you to download programs/dependencies for windows, just download the respective linux versions of those programs/dependencies (ask gpt, it will tell you)
+
+All credits for making the mod go to risarei on gamebanana
+I only ported the mod to linux by modifying the code as gpt told me

@@ -24,7 +24,7 @@ numpy
 
 zstandard
 
-development stuff (look into chat with gpt for now)
+development/building stuff (look into chat with gpt for now)
 
 
 I might add more detailed instructions later on though gpt should be able to answer all you questions with enough context, for now if youre stuck: read all instructions, if youre still stuck read through chat wth gpt.txt

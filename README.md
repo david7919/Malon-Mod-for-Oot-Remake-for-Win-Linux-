@@ -17,9 +17,13 @@ Note: the instructions ask you to download programs/dependencies for windows, ju
 
 
 Dependencies you need to install: 
+
 python 3.14 or newer
+
 numpy
+
 zstandard
+
 development stuff (look into chat with gpt for now)
 
 

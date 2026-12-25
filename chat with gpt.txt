@@ -1,7 +1,3 @@
-
-Log in
-Sign up for free
-
     how to on linux: first time? Set up these tools on Windows.
       1. Install Python 3.14 or newer for Windows (64-bit). Leave Tk checked.
          https://www.python.org/downloads/windows/

@@ -1,0 +1,1758 @@
+
+Log in
+Sign up for free
+
+    how to on linux: first time? Set up these tools on Windows.
+      1. Install Python 3.14 or newer for Windows (64-bit). Leave Tk checked.
+         https://www.python.org/downloads/windows/
+      2. Install Visual Studio Build Tools. Check the box called
+         “Desktop development with C++” and click Install.
+         https://visualstudio.microsoft.com/visual-cpp-build-tools/
+      3. Press the Windows key, type cmd and press Enter.
+         Paste the next line and press Enter to install NumPy.
+         py -m pip install numpy
+
+    On Linux, you can do the same setup using the Terminal. The commands depend slightly on your Linux distribution (Ubuntu, Debian, Fedora, Arch, etc.).
+
+    Here is the equivalent for Ubuntu / Debian.
+    1. Install Python 3 and development tools
+
+    Open Terminal (Ctrl + Alt + T) and run:
+    bash
+
+    sudo apt update
+    sudo apt install python3 python3-pip python3-dev python3-venv build-essential
+
+    Check your Python version:
+    bash
+
+    python3 --version
+
+    Note: Your original instructions require Python 3.14 or newer. Check that your distribution provides that version. If not, you'll need to install Python 3.14 separately.
+    2. Install C++ build tools
+
+    On Linux, the equivalent of Visual Studio Build Tools is GCC/G++ and the standard build utilities.
+
+    Run:
+    bash
+
+    sudo apt install build-essential
+
+    This installs:
+
+        GCC (C compiler)
+
+        G++ (C++ compiler)
+
+        Make
+
+        Essential compilation tools
+    3. Install NumPy
+
+    Run:
+    bash
+
+    python3 -m pip install numpy
+
+    If Linux prevents installation into the system Python, use a virtual environment instead:
+    bash
+
+    python3 -m venv myenv
+    source myenv/bin/activate
+    python -m pip install numpy
+
+    4. Verify NumPy installation
+
+    Run:
+    bash
+
+    python -c "import numpy; print(numpy.__version__)"
+
+    If it prints a version number, NumPy is installed successfully!
+    Which Linux distribution are you using?
+
+    I can give you the exact commands for your system.
+
+        Ubuntu
+
+        Debian
+
+        Linux Mint
+
+        Fedora
+
+        Arch Linux
+
+        Raspberry Pi OS
+
+        Other Linux
+
+    on arch
+
+    On Arch Linux, you can install the equivalent tools using pacman. You don't need Visual Studio Build Tools.
+
+    Follow these steps.
+    1. Install Python and development tools
+
+    Open your terminal and run:
+    bash
+
+    sudo pacman -Syu
+    sudo pacman -S python python-pip tk base-devel gcc
+
+    This installs:
+
+        python – Python 3
+
+        python-pip – Python package installer
+
+        tk – Tkinter GUI support
+
+        base-devel – C/C++ compilation tools
+
+        gcc – C/C++ compiler
+
+    This is the Linux equivalent of installing Python and Visual Studio Build Tools on Windows. 
+    ArchWiki
+    +1
+    2. Check your Python version
+
+    Run:
+    bash
+
+    python --version
+
+    Your original instructions require Python 3.14 or newer.
+
+    If the output is 3.14 or higher, continue.
+    3. Create a virtual environment
+
+    Arch Linux protects its system Python installation, so it's best to install NumPy inside a virtual environment.
+
+    Run:
+    bash
+
+    python -m venv ~/python-env
+
+    Activate it:
+    bash
+
+    source ~/python-env/bin/activate
+
+    4. Install NumPy
+
+    Now run the equivalent of the Windows command:
+    bash
+
+    python -m pip install numpy
+
+    Wait for the installation to finish.
+    5. Verify everything
+
+    Run:
+    bash
+
+    python -c "import numpy; print(numpy.__version__)"
+
+    You should see a NumPy version number, for example:
+    text
+
+    2.x.x
+
+    Also check Tkinter:
+    bash
+
+    python -m tkinter
+
+    A small GUI window should appear.
+    All commands together
+
+    If you want to copy everything, here it is:
+    bash
+
+    sudo pacman -Syu
+    sudo pacman -S python python-pip tk base-devel gcc
+
+    python --version
+
+    python -m venv ~/python-env
+    source ~/python-env/bin/activate
+
+    python -m pip install numpy
+
+    python -c "import numpy; print(numpy.__version__)"
+
+    Important: Whenever you open a new terminal and want to use NumPy, activate the environment again:
+    bash
+
+    source ~/python-env/bin/activate
+
+    You can then run your Python programs normally.
+
+    I see a dead end sign and "ProgramFiles(x86)" with ok as an option
+
+    That sounds like a Windows-style installer or setup program is running under Linux (possibly through Wine), rather than a normal Arch Linux installation.
+
+    The dead-end sign and ProgramFiles(x86) suggest the installer is trying to access a Windows directory that doesn't exist in your current environment.
+
+    Let's figure out exactly where you are.
+
+    One question: Where do you see this message?
+
+        When running sudo pacman -S python python-pip tk base-devel gcc?
+
+        When installing Python?
+
+        When installing another program?
+
+    If possible, send me a screenshot of the window. I can guide you through fixing it step by step.
+
+    I see this when using the python script
+
+    Got it. That means the problem is likely inside the Python script or one of the programs it launches.
+
+    The message ProgramFiles(x86) is a Windows directory reference. On Arch Linux, Windows paths generally won't work unless the script is running through Wine or another compatibility layer.
+
+    Let's diagnose it.
+
+    Please send me:
+
+        The Python script (or at least the part where the error occurs).
+
+        The exact error message, if there is one.
+
+        How you start the script (for example, python script.py).
+
+    A screenshot of the dead-end sign and the OK button would also help.
+
+    I'll help you adapt the script to run properly on Arch Linux rather than Windows.
+
+    """Malon: Daughter of Hyrule 1.00 by risarei. The Milk Run That Saved Hyrule.
+    Offline source builder. Only reads the selected NUP. No game installation writes.
+    """
+    import argparse,shutil,subprocess
+    from struct import pack,pack_into
+    # Malon: Daughter of Hyrule 1.00 | Offline Longshot mod builder
+    from pathlib import Path
+    import sys,hashlib,json,zipfile,os,tempfile
+    if sys.version_info < (3,14):
+        raise SystemExit("Please run with Python 3.14 or newer.")
+    from compression import zstd
+    from struct import unpack_from
+    def sarc(s):
+        assert s[:4] == b'SARC' and s[0x14:0x18] == b'SFAT'
+        count = unpack_from('<H', s, 0x1a)[0]
+        names = 0x20 + 16 * count + 8
+        data = unpack_from('<I', s, 12)[0]
+        for i in range(count):
+            hash_value, name, start, end = unpack_from('<IIII', s, 0x20 + 16*i)
+            name_at = names + 4*(name & 0xffffff)
+            yield s[name_at:s.index(0, name_at)].decode(), s[data+start:data+end]
+
+    class Nup:
+        def __init__(self, path):
+            self.f = path.open('rb')
+            self.f.seek(0x80)
+            if self.f.read(4) != b'TOC\x01': raise ValueError("Invalid NUP header")
+            nt, self.nd, self.nf, soff, ssz = unpack_from('<IQQQQ', self.f.read(36))
+            self.f.seek(0)
+            if soff+ssz>536870912: raise ValueError("Unsupported NUP index")
+            self.meta = self.f.read(0x80 + soff + ssz)
+            self.dat = 0xb0 + 64*nt
+            self.fat = self.dat + 24*self.nd
+            self.cat = self.fat + 80*self.nf
+            self.strings = 0x80 + soff
+            self.titles = sorted((unpack_from('<II', self.meta, 0xb0+64*i+16)[::-1] for i in range(nt)), reverse=True)
+        def name(self, node):
+            start = self.dat + 24*node if node < self.nd else self.fat + 80*(node-self.nd)
+            o, length = unpack_from('<II', self.meta, start)
+            return self.meta[self.strings+o:self.strings+o+length].decode()
+        def nodes(self, parent):
+            _, _, offset, length = unpack_from('<IIII', self.meta, self.dat+24*parent)
+            return unpack_from(f'<{length}I', self.meta, self.cat+4*offset)
+        def lookup(self, root, path):
+            for target in path.split('/'):
+                root = next(k for k in self.nodes(root) if self.name(k) == target)
+            return root
+        def filepart(self, path):
+            for version, root in self.titles:
+                try:
+                    node = self.lookup(root, path)
+                    break
+                except StopIteration:
+                    continue
+            else:
+                raise FileNotFoundError(path)
+            i = self.fat + 80*(node-self.nd)
+            size, offset, stored = unpack_from('<QQQ', self.meta, i+8)
+            self.f.seek(offset)
+            blob = self.f.read(stored)
+            result = zstd.decompress(blob) if self.meta[i+64] else blob
+            assert len(result) == size
+            return result
+        def dictionaries(self):
+            return {name: zstd.ZstdDict(blob) for name, blob in sarc(zstd.decompress(self.filepart('Pack/ZsDic.pack.zs')))}
+        def decoder(self):
+            dicts = {d.dict_id: d for d in self.dictionaries().values()}
+            return lambda b: zstd.decompress(b, zstd_dict=dicts.get(zstd.get_frame_info(b).dictionary_id))
+
+
+    def sha(data):
+        return hashlib.sha256(data).hexdigest()
+
+
+    ROOT=Path(__file__).resolve().parent
+    HERE=ROOT/'Data'
+    OUTPUT=ROOT/'Malon-Daughter-of-Hyrule-1.00-Longshot.zip'
+
+    # Dialogue
+    def labels(v):
+     start=v.find(b'LBL1')
+     if start<0: return {}
+     b=v[start+16:]
+     ct=unpack_from('<I',b,0)[0]
+     ids={}
+     for g in range(ct):
+        cnt,pos=unpack_from('<II',b,4+g*8)
+        for j in range(cnt):
+            ln=b[pos]
+            label=b[pos+1:pos+1+ln].decode()
+            pos+=1+ln
+            ids[unpack_from('<I',b,pos)[0]]=label
+            pos+=4
+     return ids
+
+
+    def records(v):
+        start=v.index(b'TXT2')
+        length=unpack_from('<I',v,start+4)[0]
+        tab=v[start+16:start+16+length]
+        n=unpack_from('<I',tab,0)[0]
+        off=unpack_from(f'<{n}I',tab,4)+(length,)
+        assert off[0]==4*n+4
+        assert start+16+length+15>=len(v)
+        return [tab[a:b] for a,b in zip(off,off[1:])]
+    def parts(raw):
+        assert raw.endswith(b'\0')
+        a=0;b=0;v=raw[:-1];pieces=[]
+        while b<len(v):
+            if v[b] in [14,15]:
+                if a!=b:pieces.append(v[a:b].decode())
+                end=b+7+unpack_from('<H',v,b+5)[0] if v[b]==14 else b+5
+                pieces.append(v[b:end])
+                a=b=end
+            else:b+=1
+        if a!=b:pieces.append(v[a:b].decode())
+        return pieces
+    def msbt(v,lines):
+        start=v.index(b'TXT2')
+        block=bytearray(4+4*len(lines))
+        pack_into('<I',block,0,len(lines))
+        for i,r in enumerate(lines):
+            pack_into('<I',block,4+i*4,len(block));block.extend(r)
+        val=bytearray(v[:start+16])+block
+        pack_into('<I',val,start+4,len(block))
+        val.extend(b'\xab'*(-len(val)%16))
+        pack_into('<I',val,18,len(val))
+        assert records(val)==lines and labels(val)==labels(v)
+        return bytes(val)
+    def grow_to_alignment(output, alignment):
+        output.extend(bytes(-len(output) % alignment))
+
+
+    def sarc_hash(name, multiplier):
+        value = 0
+        for char in name.encode():
+            value = (value * multiplier + char) & 0xffff_ffff
+        return value
+
+
+    def extend_sarc(blob, replacements, *, alignment_source=None):
+        assert blob[:4] == b"SARC" and blob[0x14:0x18] == b"SFAT"
+        count, multiplier = unpack_from("<HI", blob, 0x1a)
+        data_offset = unpack_from("<I", blob, 12)[0]
+        names_info = 0x20 + 16 * count
+        names_offset = names_info + 8
+        names_header = blob[names_info:names_offset]
+        assert names_header.startswith(b"SFNT")
+        assert data_offset % 8 == 0
+        offsets = {}
+        alignments = {}
+        for index in range(count):
+            old_hash, symbol, start, _ = unpack_from("<IIII", blob, 0x20 + 16 * index)
+            name_at = names_offset + 4 * (symbol & 0xffffff)
+            name = blob[name_at:blob.index(0, name_at)].decode()
+            assert old_hash == sarc_hash(name, multiplier)
+            absolute_offset = data_offset + start
+            offsets[name] = absolute_offset
+            extension = name.rsplit(".", 1)[-1]
+            member_alignment = absolute_offset & -absolute_offset
+            alignments[extension] = min(alignments.get(extension, member_alignment), member_alignment)
+        members = dict(sarc(blob)) | replacements
+
+        # Preserve the observed per-member alignment and original payload bytes.
+        sources = alignment_source or {}
+        by_hash = sorted(members, key=lambda name: (sarc_hash(name, multiplier), name))
+        names = bytearray()
+        name_symbols = {}
+        for name in by_hash:
+            name_symbols[name] = 0x01000000 | (len(names) // 4)
+            names.extend(name.encode() + b"\0")
+            grow_to_alignment(names, 4)
+        min_header_length = 0x20 + 16 * len(by_hash) + 8 + len(names)
+        data_start = max(data_offset, (min_header_length + 7) & ~7)
+        output = bytearray(data_start)
+        entries = {}
+        # Data order in a stock pack need not match its hash order. Keep the order on disk.
+        for name in sorted(members, key=lambda key: offsets.get(sources.get(key, key), len(blob))):
+            extension = name.rsplit(".", 1)[-1]
+            alignment = alignments[extension]
+            grow_to_alignment(output, alignment)
+            start = len(output) - data_start
+            output.extend(members[name])
+            entries[name] = (start, len(output) - data_start)
+        output[:0x20] = blob[:0x20]
+        output[8:16] = pack("<II", len(output), data_start)
+        output[0x1a:0x1c] = pack("<H", len(by_hash))
+        cursor = 0x20
+        for name in by_hash:
+            output[cursor:cursor + 16] = pack("<IIII", sarc_hash(name, multiplier), name_symbols[name], *entries[name])
+            cursor += 16
+        output[cursor:cursor + 8] = names_header
+        output[cursor + 8:cursor + 8 + len(names)] = names
+        return bytes(output)
+
+    def compile_story(arc,edits):
+        members=dict(sarc(arc))
+        updated={}
+        for name,entries in edits.items():
+            v=members[name]
+            ids={label:i for i,label in labels(v).items()}
+            lines=records(v)
+            for label,items in entries.items():
+                i=ids[label]
+                # Text spans index the game's line. A null keeps the next control.
+                source=parts(lines[i])
+                text=''.join(t for t in source if isinstance(t,str))
+                controls=iter(t for t in source if isinstance(t,bytes))
+                chunks=[]
+                for item in items:
+                    if item is None:chunks.append(next(controls))
+                    elif isinstance(item,str):chunks.append(item.encode())
+                    else:
+                        start,count=item
+                        chunks.append(text[start:start+count].encode())
+                row=b"".join(chunks)+bytes(1)
+                if [x for x in parts(row) if isinstance(x,bytes)]!=[x for x in parts(lines[i]) if isinstance(x,bytes)]:
+                    raise ValueError(f"Control codes changed in {name} / {label}")
+                lines[i]=row
+            updated[name]=msbt(v,lines)
+        return extend_sarc(arc,updated)
+
+    # Audio
+    import os,subprocess,shutil
+    from pathlib import Path
+
+    def compile_worker(folder):
+        compiler=shutil.which("cl.exe")
+        flags=["/nologo","/EHsc","/O2","/std:c++17","shift.cpp","/Fe:shift.exe"]
+        if compiler:
+            subprocess.run([compiler,*flags],cwd=folder,check=True)
+        else:
+            locator=Path(os.environ['ProgramFiles(x86)'])/'Microsoft Visual Studio/Installer/vswhere.exe'
+            if not locator.exists():raise RuntimeError("Install Visual Studio Build Tools with Desktop development with C++.")
+            vs=subprocess.check_output([str(locator),"-latest","-products","*","-requires","Microsoft.VisualStudio.Component.VC.Tools.x86.x64","-property","installationPath","-utf8"],encoding='utf8').strip()
+            vc=Path(vs)/"VC/Auxiliary/Build/vcvars64.bat"
+            if not vs or not vc.exists():raise RuntimeError("Install MSVC x64 with the Windows SDK.")
+            env=os.environ.copy()
+            env["MALON_VC_INIT"]=str(vc)
+            (folder/'compile.cmd').write_text('@call "%MALON_VC_INIT%" || exit /b 1\ncl '+' '.join(flags),encoding='ascii')
+            subprocess.run(['cmd.exe','/d','/c','compile.cmd'],cwd=folder,env=env,check=True)
+
+
+    """Keep consonants clear and shape the vowel spectrum independently of pitch."""
+    from functools import lru_cache
+
+
+    SEMITONES = {"Child": 3.25, "Adult": 5.50}
+    RESONANCE = {"Child": 1.193, "Adult": 1.254}
+    N=1536
+    HOP=N//4
+    RATE=48000
+
+    @lru_cache(maxsize=2)
+    def filters(age):
+        # The preceding WSOLA shifts the whole spectrum. Move only the broad
+        # resonances back toward the target, leaving harmonics at the new pitch.
+        f=np.fft.rfftfreq(N,1/RATE)
+        bins=np.arange(len(f))
+        ratio=RESONANCE[age]/(2**(SEMITONES[age]/12))
+        # Gradually release the envelope above the vowel range and below the fundamental.
+        mix=np.clip((f-210)/400,0,1)*np.clip((9500-f)/3800,0,1)
+        src=np.minimum(bins/ratio,len(f)-1)
+        left=src.astype(int)
+        right=np.minimum(left+1,len(f)-1)
+        frac=src-left
+        # Short-quefrency smoothing, broad enough to avoid tracking individual harmonics.
+        t=np.fft.fftfreq(N)*N/RATE
+        width=290 if age=='Child' else 218
+        smooth=np.exp(-.5*(t*2*np.pi*width)**2)
+        def bell(center,octaves):
+            return np.exp(-.5*(np.log2(np.maximum(1,f)/center)/octaves)**2)
+        # Thin the low-mid rumble. Add clarity without sharpening the strained
+        # upper midrange of an attack or making the breathing clips hiss.
+        if age=="Child":
+            db=-2.2*bell(310,.85)+1.25*bell(1850,.84)-1.45*bell(4600,.46)+.9*bell(7600,.5)
+        else:
+            db=-3.4*bell(245,.93)+1.45*bell(1550,.88)-1.65*bell(4100,.52)+1.1*bell(7600,.61)
+        return np.hanning(N+1)[:-1],smooth,mix,left,right,frac,db
+
+    def shape_tone(pcm,age):
+        win,smooth,mix,left,right,frac,db=filters(age)
+        length=pcm.shape[-1]
+        x=np.pad(pcm,((0,0),(N,N)))
+        frames=np.lib.stride_tricks.sliding_window_view(x,N,axis=-1)[:,::HOP,:]
+        spectra=np.fft.rfft(frames*win,axis=-1)
+        # A single envelope across both channels preserves stereo position.
+        mag=np.mean(np.abs(spectra),axis=0)
+        log=np.log(np.maximum(mag,np.maximum(1e-6,mag.max(axis=-1,keepdims=True)*.0003)))
+        envelope=np.fft.rfft(np.fft.irfft(log,n=N,axis=-1)*smooth,axis=-1).real
+        warp=envelope[:,left]*(1-frac)+envelope[:,right]*frac
+        diff=np.clip((warp-envelope)*mix,-.55,.48)
+        gain=np.exp(diff+db*(np.log(10)/20))
+        # Smooth across frames to avoid pumping on short exclamations.
+        if len(gain)>2:gain[1:-1]=(gain[:-2]+2*gain[1:-1]+gain[2:])*.25
+        blocks=np.fft.irfft(spectra*gain,n=N,axis=-1)*win/1.5
+        out=np.zeros(x.shape,dtype=float)
+        for i in range(blocks.shape[1]):
+            out[:,i*HOP:i*HOP+N]+=blocks[:,i,:]
+        return out[:,N:N+length]
+
+
+    from collections import Counter
+    from dataclasses import dataclass
+    import json
+    from math import log10
+    from pathlib import Path
+    import re
+
+
+    from struct import pack, pack_into, unpack_from
+    from subprocess import PIPE, Popen
+    import sys
+    from zlib import crc32
+
+    from compression import zstd
+
+
+    STREAM_ROOT = "Sound/Resource/Stream"
+    BANK_ROOT = "Sound/Resource"
+    BANKS = ("Player", "Player_Adult", "Player_Child")
+    VOICE = re.compile(r"Vo_Pl(Child|Adult)_[A-Za-z0-9_ ]+")
+
+
+    def u16(data, offset):
+        return unpack_from("<H", data, offset)[0]
+
+
+    def u32(data, offset):
+        return unpack_from("<I", data, offset)[0]
+
+
+    def byte_count(samples):
+        return (samples + 13) // 14 * 8
+
+
+    def voice_age(name):
+        if match := VOICE.fullmatch(name):
+            return match[1]
+        return None
+
+
+    @dataclass(frozen=True)
+    class AudioChannel:
+        header: int
+        rate: int
+        samples: int
+        resident_samples: int
+        start: int
+        coefficients_and_history: bytes
+
+        def payload(self, data):
+            return data[self.start:self.start + byte_count(self.resident_samples)]
+
+
+    @dataclass(frozen=True)
+    class Wave:
+        start: int
+        is_prefetch: bool
+        checksum: int
+        channels: tuple[AudioChannel, ...]
+
+
+    def parse_wave(data, offset=0):
+        assert data[offset:offset + 8] == b"BWAV\xff\xfe\x01\x00"
+        flag, count = unpack_from("<HH", data, offset + 12)
+        assert flag in (0, 1) and count in (1, 2)
+        channels = []
+        for i in range(count):
+            header = offset + 16 + 76 * i
+            fmt, _, rate, samples, resident = unpack_from("<HHIII", data, header)
+            stream_start, active_start, repetitions, loop = unpack_from("<IIII", data, header + 48)
+            assert fmt == 1 and rate == 48000 and 0 < resident <= samples
+            assert repetitions == 1 and loop == 0xffffffff, "Expected a one-shot player vocal."
+            assert (flag or resident == samples) and (flag or stream_start == active_start)
+            assert active_start >= 16 + 76 * count
+            start = offset + active_start
+            end = start + byte_count(resident)
+            assert end <= len(data)
+            coefficients = bytes(data[header + 16:header + 48])
+            histories = bytes(data[header + 70:header + 74])
+            channels.append(AudioChannel(header, rate, samples, resident, start, coefficients + histories))
+        assert len({channel.samples for channel in channels}) == 1
+        return Wave(offset, bool(flag), u32(data, offset + 8), tuple(channels))
+
+
+    def player_entries(bank):
+        assert bank[:4] == b"BARS" and u32(bank, 4) == len(bank)
+        count = u32(bank, 12)
+        for i in range(count):
+            metadata, wave = unpack_from("<II", bank, 16 + 4 * count + 8 * i)
+            assert bank[metadata:metadata + 4] == b"AMTA"
+            name_end = metadata + u32(bank, metadata + 8)
+            name = bank[metadata + 76:name_end].rstrip(b"\0").split(b"\0")[-1].decode("ascii", "replace")
+            if voice_age(name):
+                yield name, parse_wave(bank, wave)
+
+
+    def check_original(data, wave):
+        assert not wave.is_prefetch
+        payloads = tuple(channel.payload(data) for channel in wave.channels)
+        assert crc32(b"".join(payloads)) == wave.checksum
+        return payloads
+
+
+    def apply_payloads(data, wave, payloads):
+        assert len(payloads) == len(wave.channels)
+        pack_into("<I", data, wave.start + 8, crc32(b"".join(payloads)))
+        for channel, payload in zip(wave.channels, payloads, strict=True):
+            resident_bytes = byte_count(channel.resident_samples)
+            assert len(payload) == byte_count(channel.samples) and resident_bytes <= len(payload)
+            data[channel.start:channel.start + resident_bytes] = payload[:resident_bytes]
+            pack_into("<H", data, channel.header + 68, payload[0])
+
+
+    def is_same_prefetch(bank, entry, stream, full):
+        assert entry.is_prefetch and not full.is_prefetch
+        assert entry.checksum == full.checksum
+        for prefix, channel in zip(entry.channels, full.channels, strict=True):
+            assert (prefix.samples, prefix.rate) == (channel.samples, channel.rate)
+            assert prefix.coefficients_and_history == channel.coefficients_and_history
+            assert prefix.payload(bank) == channel.payload(stream)[:byte_count(prefix.resident_samples)]
+
+
+    def assert_allowed_bytes(before, after, entries):
+        sections = set()
+        for wave in entries:
+            sections.add((wave.start + 8, wave.start + 12))
+            for channel in wave.channels:
+                sections.add((channel.header + 68, channel.header + 70))
+                sections.add((channel.start, channel.start + byte_count(channel.resident_samples)))
+        last = 0
+        assert len(before) == len(after)
+        for start, end in sorted(sections):
+            assert start >= last, "Unexpected overlapping BWAV payloads."
+            assert before[last:start] == after[last:start], "Modified bytes outside the permitted fields."
+            last = end
+        assert before[last:] == after[last:]
+
+
+    def samples(worker, source, wave, cents=0):
+        original = check_original(source, wave)
+        first = wave.channels[0]
+        request = [pack("<IIII", first.samples, first.rate, len(original), cents)]
+        for channel, data in zip(wave.channels, original, strict=True):
+            request.extend((channel.coefficients_and_history, data))
+        worker.stdin.write(b"".join(request))
+        worker.stdin.flush()
+        size=first.samples*len(original)*4
+        raw=worker.stdout.read(size)
+        assert len(raw)==size
+        return np.frombuffer(raw,'<f4').reshape(len(original),-1)
+
+
+    def transcode(worker, source, wave, age):
+        original = check_original(source, wave)
+        pcm = samples(worker,source,wave,round(SEMITONES[age]*100))
+        result=shape_tone(pcm,age)
+        assert result.shape==pcm.shape and np.isfinite(result).all()
+        worker.stdin.write(result.astype('<f4').tobytes())
+        worker.stdin.flush()
+        payloads = tuple(worker.stdout.read(len(data)) for data in original)
+        levels = worker.stdout.read(16)
+        if len(levels) != 16 or any(len(p) != len(q) for p, q in zip(original, payloads, strict=True)):
+            raise RuntimeError(f"Native DSP worker ended unexpectedly ({worker.poll()}).")
+        before, after = unpack_from("<dd", levels)
+        gain = 10 * log10(after / before) if before and after else 0.0
+        assert bool(before) == bool(after), "A voiced clip became silent, or a silent clip gained noise."
+        return payloads, gain
+
+
+    def game_streams(nup):
+        streams = {}
+        for _, title in nup.titles:
+            try:
+                root = nup.lookup(title, STREAM_ROOT)
+            except StopIteration:
+                continue
+            for file in nup.nodes(root):
+                name = nup.name(file)
+                if name.endswith(".bwav") and (age := voice_age(name.removesuffix(".bwav"))):
+                    streams[name.removesuffix(".bwav")] = age
+        return streams
+
+
+    def save_sound(root, path, data):
+        target = root / "romfs" / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+
+
+    class BuildCancelled(Exception):
+        pass
+
+    class BuildControl:
+        """Cancel between units of work, never halfway through publishing a pair."""
+        def __init__(self):
+            from threading import Event, Lock
+            self.cancelled=Event()
+            self.lock=Lock()
+            self.publishing=False
+
+        def request(self):
+            with self.lock:
+                if self.publishing:return False
+                self.cancelled.set()
+                return True
+
+        def check(self):
+            if self.cancelled.is_set():raise BuildCancelled()
+
+        def publish(self):
+            with self.lock:
+                self.check()
+                self.publishing=True
+
+    def render_voice(nup, worker, output,check=lambda:None):
+        decode = nup.decoder()
+        dictionaries = {d.dict_id: d for d in nup.dictionaries().values()}
+        statistics = Counter()
+        levels = []
+        # Only stock player voice streams, not the named demo voices, NPC speech, Foley or music.
+        streams = game_streams(nup)
+        cache = {}
+        for name, age in sorted(streams.items()):
+            check()
+            path = f"{STREAM_ROOT}/{name}.bwav"
+            original = nup.filepart(path)
+            wave = parse_wave(original)
+            data, level = transcode(worker, original, wave, age)
+            patched = bytearray(original)
+            apply_payloads(patched, wave, data)
+            assert_allowed_bytes(original, patched, [wave])
+            assert check_original(patched, parse_wave(patched)) == data
+            cache[name] = (original, wave, data)
+            save_sound(output, path, patched)
+            statistics[age + " streams"] += 1
+            levels.append((abs(level), round(level, 5), name))
+
+        for name in BANKS:
+            check()
+            path = f"{BANK_ROOT}/{name}.bars.zs"
+            packed = nup.filepart(path)
+            stock = decode(packed)
+            patched = bytearray(stock)
+            entries = list(player_entries(stock))
+            if not entries:
+                continue
+            for voice, wave in entries:
+                check()
+                age = voice_age(voice)
+                if wave.is_prefetch:
+                    original, full, samples = cache[voice]
+                    is_same_prefetch(stock, wave, original, full)
+                    statistics[age + " prefetched"] += 1
+                else:
+                    samples, level = transcode(worker, stock, wave, age)
+                    statistics[age + " embedded"] += 1
+                    levels.append((abs(level), round(level, 5), voice))
+                apply_payloads(patched, wave, samples)
+                checked = parse_wave(patched, wave.start)
+                assert checked.is_prefetch == wave.is_prefetch and checked.channels == wave.channels
+                assert checked.checksum == crc32(b"".join(samples))
+                for channel, sample in zip(checked.channels, samples, strict=True):
+                    assert channel.payload(patched) == sample[:byte_count(channel.resident_samples)]
+            assert_allowed_bytes(stock, patched, [wave for _, wave in entries])
+            dictionary = dictionaries.get(zstd.get_frame_info(packed).dictionary_id)
+            result = zstd.compress(patched, 6, zstd_dict=dictionary)
+            assert decode(result) == patched
+            save_sound(output, path, result)
+            print(f"Verified {len(entries)} voices in {path}", flush=True)
+
+        report = {
+            "counts": statistics,
+            "pitch_semitones": SEMITONES,
+            "resonance_ratio": RESONANCE,
+            "p95_absolute_rms_difference_db": sorted(x[0] for x in levels)[(len(levels) - 1) * 95 // 100],
+            "max_absolute_rms_difference_db": max(levels)[0],
+            "largest_rms_differences": [[name, gain] for _, gain, name in sorted(levels, reverse=True)[:10]],
+        }
+        (output / "verification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(report, indent=2))
+
+
+
+    # Reconstruct the game assets
+    def apply_edits(raw,edits):
+        if not edits:return raw
+        if isinstance(edits[0],list):
+            data=bytearray(raw)
+            previous=0
+            for offset,hexdata in edits:
+                change=bytes.fromhex(hexdata)
+                end=offset+len(change)
+                if offset<previous or end>len(data):raise ValueError("Invalid replacement range")
+                data[offset:end]=change
+                previous=end
+            return bytes(data)
+        data=bytearray()
+        for edit in edits:
+            if 'copy' in edit:
+                at,length=edit['copy']
+                if min(at,length)<0 or at+length>len(raw):raise ValueError("Invalid copy range")
+                data.extend(raw[at:at+length])
+            else:data.extend(bytes.fromhex(edit['insert']))
+        return bytes(data)
+
+    def rebuild_asset(name,stock,recipe,prior,ds):
+        # Copy spans from stock followed by an optional already rebuilt variant.
+        # Each pair is a little-endian offset and length. FFFFFFFF inserts edits.
+        filename,previous,level,code,length,expected,checksum=recipe
+        patch=(HERE/'Changes'/filename).read_bytes()
+        if sha(patch)!=checksum:raise ValueError("Damaged patch for "+name)
+        ops=zstd.decompress(patch)
+        pool=memoryview(stock+prior)
+        result=bytearray()
+        i=0
+        while i<len(ops):
+            offset,count=unpack_from('<II',ops,i)
+            i+=8
+            if not count or len(result)+count>length:raise ValueError(name)
+            if offset==0xffffffff:
+                if i+count>len(ops):raise ValueError(name)
+                result.extend(ops[i:i+count])
+                i+=count
+            else:
+                if offset+count>len(pool):raise ValueError(name)
+                result.extend(pool[offset:offset+count])
+        if len(result)!=length or sha(result)!=expected:
+            raise ValueError("Reconstruction failed for "+name)
+        if level is None:return bytes(result)
+        return zstd.compress(result,level,zstd_dict=ds.get(code))
+
+    def shape_ocarina(raw,start,count):
+        # Keep the native finger holes and grip. Blend the added reach into
+        # the neck only. Both mouthpiece tips retain their fitted positions.
+        data=bytearray(raw)
+        for i in range(count):
+            offset=start+24*i
+            x,y,z=unpack_from('<3e',raw,offset)
+            if y<=.043:continue
+            t=min(1.,(y-.043)/.056)
+            u=t*t*(3.-2.*t)
+            scale=1.+.15*u
+            pack_into('<3e',data,offset,x*scale,y*scale+.030*u,z*scale)
+        return bytes(data)
+
+    GRIPS={
+        'Model/Item_Ocarina_Fairy.Item_Ocarina_Fairy.bfres.zs': (43264,3256,123600,
+            '7c51e70706d29535d6d2cecf9051bec4782f138a1e2da2405961371289f881d4',
+            'cf4f26b663b42b91e280fb9a87c01d7c287ccd136ecefa3819836dbeb0887af1'),
+        'Model/Item_Ocarina_Time.Item_Ocarina_Time.bfres.zs': (45824,3705,135888,
+            '5b904bed4dc73c51826cc0786ac1c2efd8e33e62f0f969a82bdbe1a78040a105',
+            '5b01f58f9a5ed54ef9e83c27806e48b504f55b2d0ae73aa451fc8371cecd6104'),
+    }
+
+    def assemble(game,temp,strict,report,check=lambda:None):
+        check()
+        rows=json.loads((HERE/'assets.json').read_text(encoding='utf8'))
+        if len(rows)!=861 or len({r[0] for r in rows})!=len(rows):raise ValueError("Check assets.json")
+        rows.extend([key,key,'grip',1,old,new,size] for key,(_,_,size,old,new) in GRIPS.items())
+        rom=temp/'romfs'
+        n=Nup(game)
+        try:
+            if not n.titles or n.titles[0][0]!=131072:raise ValueError("Expected game update 1.1.1 (v131072)")
+            dec=n.decoder()
+            ds={v.dict_id:v for v in n.dictionaries().values()}
+            report("Compiling the audio tools")
+            global np
+            try:import numpy as np
+            except ImportError:raise RuntimeError("Install NumPy first. See START-HERE.txt.")
+            voice=HERE
+            shutil.copyfile(voice/'shift.cpp',temp/'shift.cpp')
+            check()
+            compile_worker(temp)
+            check()
+            report("Rendering player voices from your game")
+            with Popen([str(temp/'shift.exe')],stdin=PIPE,stdout=PIPE) as worker:
+                try:render_voice(n,worker,temp,check)
+                finally:worker.stdin.close()
+                if worker.wait():raise RuntimeError("Voice conversion failed.")
+            @lru_cache(4)
+            def stock_asset(path):
+                raw=n.filepart(path)
+                return dec(raw) if path.endswith('.zs') else raw
+            rebuilt=set()
+            changed=[]
+            for i,(name,base,mode,code,old,new,size) in enumerate(rows,1):
+                check()
+                if not (rom/name).resolve().is_relative_to(rom):raise ValueError(name)
+                p=rom/name
+                if i%50==1:report(f"Preparing assets   {i} / {len(rows)}")
+                if mode=='grip':
+                    stock=stock_asset(base)
+                    if sha(stock)!=old or len(stock)!=size:raise ValueError('Wrong game file for '+name)
+                    data=shape_ocarina(stock,*GRIPS[name][:2])
+                elif mode=='recipe':
+                    if code[2] in (12,19):report(f"Compressing outfits   {i} / {len(rows)}")
+                    stock=stock_asset(base)
+                    if sha(stock)!=old:raise ValueError("Wrong game file for "+base)
+                    previous=code[1]
+                    prior=b''
+                    if previous:
+                        if previous not in rebuilt:raise ValueError("Missing variant for "+name)
+                        prior=(rom/previous).read_bytes()
+                        if previous.endswith('.zs'):prior=dec(prior)
+                    data=rebuild_asset(name,stock,code,prior,ds)
+                    rebuilt.add(name)
+                    del prior,stock
+                elif name.startswith('Sound/'):
+                    data=p.read_bytes()
+                    if mode=='compressed':data=dec(data)
+                else:
+                    if '.zs/' in base:
+                        pack,key=base.split('.zs/',1)
+                        raw=dict(sarc(dec(n.filepart(pack+'.zs'))))[key]
+                    else:raw=n.filepart(base)
+                    if mode=='compressed':raw=dec(raw)
+                    if sha(raw)!=old:raise ValueError("Wrong game file for "+name)
+                    if mode=='copy':data=raw
+                    elif name.startswith('Mals/'):
+                        edit=HERE/'Dialogue'/(name.split('/')[1][:4]+'.json')
+                        data=compile_story(raw,json.loads(edit.read_text(encoding='utf-8-sig')))
+                    else:
+                        edit=HERE/'Edits'/(name+'.json')
+                        data=apply_edits(raw,json.loads(edit.read_text(encoding='utf-8-sig')))
+                if sha(data)!=new:
+                    changed.append(name)
+                    if strict:raise ValueError('Release hash mismatch for '+name)
+                if not name.startswith('Sound/'):
+                    p.parent.mkdir(exist_ok=True,parents=True)
+                    p.write_bytes(zstd.compress(data,6,zstd_dict=ds.get(code)) if mode in ('compressed','grip') else data)
+            report(f"Prepared {len(rows)} assets. {len(changed)} differ from the release.")
+            if changed:print('\n'.join(changed))
+        finally:n.f.close()
+
+        return rows
+
+    PYTHON='https://www.python.org/downloads/windows/'
+    TOOLS='https://visualstudio.microsoft.com/visual-cpp-build-tools/'
+    NUMPY='https://numpy.org/install/'
+    MODULES="""adult-dialogue.mjs adult-spring.mjs dress-spring.mjs embedded-gear.mjs
+    gear-state.mjs hair-mode.mjs hair-motion.mjs hair-ranges.mjs idle-clearance.mjs
+    main.mjs mod.toml README.txt shield-state.mjs stationary_mouth.mjs swap-core.mjs
+    swap-live.mjs visibility.mjs wardrobe-layouts.mjs wardrobe.mjs""".split()
+
+
+    LIMIT=512_000_000
+    MAX_FILES=50_000
+    PARTS=tuple(OUTPUT.with_name(OUTPUT.stem+suffix+'.zip') for suffix in ('-1-Main','-2-Assets'))
+
+    def check_outputs():
+        for path in (OUTPUT,*PARTS):
+            if path.exists():
+                raise FileExistsError('Move the previous output out of this folder first.\n'+path.name)
+
+    def package(files,temp,report,force_split=False,control=None):
+        control=control or BuildControl()
+        control.check()
+        # Stored ZIP with ASCII paths, no extra fields, no ZIP64 below these limits.
+        sizes={key:path.stat().st_size+76+2*len(key.encode('utf8')) for key,path in files.items()}
+        split=force_split or len(files)>MAX_FILES or 22+sum(sizes.values())>=LIMIT
+        if split:
+            report('Making two Longshot mods. Install and enable both.')
+            import tomllib,json
+            meta=tomllib.loads(files['mod.toml'].read_text(encoding='utf-8-sig'))
+            companion=temp/'assets.toml'
+            manifest=dict(id=meta['id']+'-assets',name=meta['name']+' - Assets (2 of 2)',
+                          version=meta['version'],author=meta['author'],
+                          description='Enable together with '+meta['name']+' from the same build.')
+            companion.write_text(''.join(k+' = '+json.dumps(v,ensure_ascii=False)+'\n' for k,v in manifest.items()),encoding='utf8')
+            main={k:v for k,v in files.items() if not k.startswith('romfs/')}
+            assets={'mod.toml':companion}
+            weights=[22+sum(sizes[k] for k in main),22+companion.stat().st_size+92]
+            groups=[main,assets]
+            # Never split one file or put executable scripts in the asset pack.
+            for key in sorted(files.keys()-main.keys(),key=lambda k:(-sizes[k],k)):
+                options=[i for i in (0,1) if weights[i]+sizes[key]<LIMIT and len(groups[i])<MAX_FILES]
+                if not options:
+                    raise ValueError('Cannot fit this build into two Longshot ZIPs. No ZIP was installed.')
+                i=min(options,key=lambda j:weights[j])
+                groups[i][key]=files[key]
+                weights[i]+=sizes[key]
+            if set(main)&set(assets)!={'mod.toml'} or set(main)|set(assets)!=set(files) or len(assets)<2:
+                raise ValueError('Invalid split. Check the source files.')
+            outputs=PARTS
+        else:
+            groups=[files]
+            outputs=(OUTPUT,)
+        staged=[]
+        for group,target in zip(groups,outputs,strict=True):
+            report('Creating '+target.name)
+            result=temp/target.name
+            with zipfile.ZipFile(result,'x',compression=zipfile.ZIP_STORED) as archive:
+                for key,path in group.items():
+                    control.check()
+                    archive.write(path,key)
+            report('Checking '+target.name)
+            control.check()
+            with zipfile.ZipFile(result) as archive:
+                if (result.stat().st_size>=LIMIT or sum(f.file_size for f in archive.infolist())>=LIMIT
+                        or len(archive.infolist())>MAX_FILES):
+                    raise ValueError('A ZIP exceeds the Longshot installation limit.')
+                if (len(archive.namelist())!=len(group) or set(archive.namelist())!=set(group)
+                        or 'mod.toml' not in group or archive.testzip() is not None):
+                    raise ValueError('ZIP verification failed for '+target.name)
+            staged.append((result,target))
+        check_outputs()
+        control.publish()
+        published=[]
+        try:
+            for result,target in staged:
+                result.rename(target)
+                published.append((result,target))
+        except OSError:
+            for result,target in reversed(published):
+                target.rename(result)
+            raise
+        return outputs
+
+
+    def run(game,strict,report,force_split=False,control=None):
+        control=control or BuildControl()
+        control.check()
+        game=game.resolve()
+        if game.suffix.lower()!='.nup' or not game.is_file():
+            raise ValueError('Choose your Ocarina of Time .nup file.')
+        check_outputs()
+        if not (HERE/'assets.json').is_file():
+            raise FileNotFoundError('Extract the whole download. Keep Data next to this script.')
+        if shutil.disk_usage(ROOT).free<2_000_000_000:raise OSError("Allow 2 GB free after extraction.")
+        with tempfile.TemporaryDirectory(dir=ROOT) as folder:
+            temp=Path(folder)
+            rows=assemble(game,temp,strict,report,control.check)
+            control.check()
+            report("Checking the finished mod")
+            expected={r[0] for r in rows}
+            rom=temp/'romfs'
+            if {p.relative_to(rom).as_posix() for p in rom.rglob('*') if p.is_file()}!=expected:
+                raise ValueError("Incomplete game assets")
+            files={key:HERE/'Mod'/key for key in MODULES}
+            files['credits.txt']=ROOT/'credits.txt'
+            files.update({'romfs/'+key:rom/key for key in sorted(expected)})
+            return package(files,temp,report,force_split,control)
+
+
+    def launch():
+        import tkinter as tk
+        from tkinter import messagebox,filedialog,ttk
+        from threading import Thread
+        from queue import SimpleQueue
+        import webbrowser
+        w=tk.Tk()
+        w.title("Malon: Daughter of Hyrule 1.00   /   Longshot installer")
+        bg="#f8f5ee"
+        ink="#173f3d"
+        w.configure(bg=bg)
+        w.resizable(False,False)
+        def panel(parent,color=bg,pad=0):
+            p=tk.Frame(parent,bg=color,padx=22,pady=pad)
+            p.pack(fill="x")
+            return p
+        head=panel(w,ink,12)
+        body=panel(w,bg,10)
+        def line(text,size=10,bold=False,parent=body,color=ink):
+            label=tk.Label(parent,text=text,font=('Segoe UI',size,'bold' if bold else 'normal'),bg=parent['bg'],fg=color,anchor='w',justify='left',wraplength=560)
+            label.pack(fill='x',pady=3)
+            return label
+        line("MALON: DAUGHTER OF HYRULE    /    1.00",10,True,head,'#edc990')
+        line("The Milk Run That Saved Hyrule",16,True,head,"white")
+        line("1    Set up your tools",11,True)
+        links=tk.Frame(body,bg=bg)
+        links.pack(fill='x',pady=3)
+        for label,url in [('Python 3.14 or newer for Windows',PYTHON),('Visual Studio C++ Build Tools',TOOLS),('NumPy',NUMPY)]:
+            link=tk.Label(links,text=label,font=('Segoe UI',10,'underline'),bg=bg,fg='#095a87',cursor='hand2',takefocus=True)
+            link.pack(side='left',padx=(0,16))
+            for event in ('<Button-1>','<Return>','<space>'):
+                link.bind(event,lambda e,u=url:webbrowser.open_new_tab(u))
+        line("Select Desktop development with C++ in Visual Studio Installer. Use Python 3.14 or newer (64-bit) with Tk. See START-HERE.txt for the NumPy command.")
+        line("2    Make the mod ZIP",11,True)
+        line("Click Choose .nup and build. Pick your Ocarina of Time game file, version 1.1.1 (v131072). Your game file stays the same.")
+        split=tk.BooleanVar(value=False)
+        choice=ttk.Checkbutton(body,text="Always make two ZIPs",variable=split)
+        choice.pack(anchor="w",pady=(4,0))
+        line("Longshot limits each mod to 512 MB. Leave this unchecked for automatic splitting. Check it if you prefer two smaller files. Install both parts together.",9)
+        line("3    Install in Longshot",11,True)
+        line("Click Show ZIPs. Drag the finished ZIP or both numbered ZIPs onto Mods. Leave them zipped. Enable every part from this build.")
+        from time import monotonic
+        progress=tk.Frame(body,bg=bg)
+        progress.pack(fill="x",pady=(4,0))
+        import math
+        crest=tk.Canvas(progress,width=54,height=48,bg=bg,highlightthickness=0)
+        # Three faceted gold pieces converge, then catch the light in turn.
+        def animate():
+            nonlocal animation
+            if not active:return
+            elapsed=monotonic()-started
+            phase=elapsed*math.tau/2.4
+            gap=1.2+3.2*((1-math.cos(phase))*.5)**3
+            crest.delete("all")
+            def gold(low,high,u):
+                return '#%02x%02x%02x'%tuple(round(a+(b-a)*u) for a,b in zip(low,high))
+            for i,(dx,dy) in enumerate(((0,-1),(.866,.5),(-.866,.5))):
+                glow=((1+math.cos(phase-i*math.tau/3))*.5)**3
+                x=27+dx*(11.6+gap)
+                y=27+dy*(11.6+gap)
+                top=(x,y-11.55)
+                left=(x-10,y+5.77)
+                right=(x+10,y+5.77)
+                center=(x,y+.7)
+                for a,b,lo,hi in ((top,left,(221,148,34),(255,245,159)),
+                                  (top,right,(184,105,20),(255,198,52)),
+                                  (left,right,(147,79,18),(245,155,27))):
+                    crest.create_polygon(*a,*b,*center,fill=gold(lo,hi,glow),outline='')
+                crest.create_line(*top,*left,*right,*top,fill='#995913',width=1)
+            animation=crest.after(40,animate)
+        animation=None
+        control=None
+        status=tk.Label(progress,text="Ready",bg=bg,fg="#12625c",anchor="w",justify="left",
+                        font=("Segoe UI",10,"bold"),wraplength=450)
+        status.pack(side="left",fill="x",expand=True)
+        hint=tk.Label(body,text="",bg=bg,fg=ink,anchor="w",font=("Segoe UI",9))
+        hint.pack(fill="x")
+        started=0
+        def heartbeat():
+            if control.cancelled.is_set():
+                hint.config(text="Finishing the current step and cleaning up. Please keep this window open.")
+                return
+            seconds=int(monotonic()-started)
+            hint.config(text=f"Building... Please keep this window open.    {seconds//60:02d}:{seconds%60:02d} elapsed")
+        def finish():
+            nonlocal active
+            active=False
+            if animation is not None:crest.after_cancel(animation)
+            crest.pack_forget()
+            cancel_button.pack_forget()
+            hint.config(text="")
+            for b in buttons:b.config(state="normal")
+        queue=SimpleQueue()
+        active=False
+        def cancel():
+            if not active:return
+            cancel_button.config(state="disabled")
+            if control.request():
+                status.config(text="Cancelling...")
+                heartbeat()
+            else:
+                status.config(text="Finishing ZIPs...")
+        def worker(path,force,job):
+            try:
+                report=lambda s:queue.put(('status',s))
+                out=run(path,False,report,force,job)
+                queue.put(('done',out))
+            except BuildCancelled:queue.put(('cancelled',None))
+            except Exception as e:queue.put(('error',str(e) or type(e).__name__))
+        def poll():
+            nonlocal active
+            heartbeat()
+            while not queue.empty():
+                kind,msg=queue.get()
+                if kind=='status':
+                    if not control.cancelled.is_set():status.config(text=msg)
+                    continue
+                finish()
+                if kind=='cancelled':
+                    status.config(text='Build cancelled. Ready to start again.')
+                elif kind=='done':
+                    status.config(text='Ready! Click Show ZIPs.')
+                    action='Install and enable BOTH files together.' if len(msg)==2 else 'Install and enable this file.'
+                    messagebox.showinfo('Mod ready',action+'\n\n'+'\n'.join(f.name for f in msg)+'\n\nUse the Mods page in Longshot. Remove older copies first.')
+                else:
+                    status.config(text='Build stopped')
+                    messagebox.showerror('Build stopped',msg)
+                return
+            w.after(100,poll)
+        def start():
+            nonlocal active,started,control
+            if active:return
+            selected=filedialog.askopenfilename(title="Choose Ocarina of Time 1.1.1 (v131072)",filetypes=[('Game archive','*.nup')])
+            if not selected:return
+            control=BuildControl()
+            active=True
+            for b in buttons:b.config(state='disabled')
+            started=monotonic()
+            status.config(text="Preparing your build...")
+            cancel_button.config(state="normal")
+            cancel_button.pack(side="left",padx=10)
+            crest.pack(side="left",before=status,padx=(0,10))
+            animate()
+            heartbeat()
+            w.update_idletasks()
+            try:
+                Thread(target=worker,args=(Path(selected),split.get(),control)).start()
+            except Exception as exc:
+                queue.put(("error",str(exc)))
+            w.after(100,poll)
+        buttons=[ttk.Button(body,text='Choose .nup and build',command=start),choice]
+        buttons[0].pack(side='left',pady=8)
+        cancel_button=ttk.Button(body,text='Cancel',command=cancel)
+        def show():
+            if OUTPUT.is_file() or all(f.is_file() for f in PARTS):
+                os.startfile(str(ROOT))
+            else:messagebox.showinfo('Build first','Choose your .nup file and wait for the build to finish.')
+        buttons.append(ttk.Button(body,text='Show ZIPs',command=show))
+        buttons[-1].pack(side='right')
+        def close():
+            if not active:w.destroy()
+            elif not control.cancelled.is_set() and messagebox.askyesno("Cancel build?", "Stop building and remove unfinished files?"):
+                if active:cancel()
+        w.protocol("WM_DELETE_WINDOW",close)
+        w.mainloop()
+
+    if __name__=='__main__':
+        if len(sys.argv)==1:launch()
+        else:
+            parser=argparse.ArgumentParser(description=__doc__)
+            parser.add_argument("game",type=Path)
+            parser.add_argument("--strict",action="store_true")
+            parser.add_argument("--split",action="store_true",help="Always create two Longshot ZIPs")
+            args=parser.parse_args()
+            for path in run(args.game,args.strict,lambda s:print(s,flush=True),args.split): print(path)
+
+    I found the problem. Your script is currently written specifically for Windows, but you're running it on Arch Linux.
+
+    The good news: most of the script is already compatible with Linux. You only need to change a few Windows-specific parts.
+
+    The ProgramFiles(x86) error comes from this section:
+    python
+
+    else:
+        locator=Path(os.environ['ProgramFiles(x86)'])/'Microsoft Visual Studio/Installer/vswhere.exe'
+
+    Linux doesn't have ProgramFiles(x86), cl.exe, or Visual Studio Build Tools.
+
+    There are four things to fix.
+    1. Install the required packages on Arch
+
+    Run:
+    bash
+
+    sudo pacman -S --needed python python-pip tk base-devel gcc
+
+    Install NumPy and Zstandard support:
+    bash
+
+    python -m venv ~/malon-env
+    source ~/malon-env/bin/activate
+    python -m pip install numpy zstandard
+
+    2. Replace the Windows compiler function
+
+    Find:
+    python
+
+    def compile_worker(folder):
+
+    Replace the entire function with:
+    python
+
+
+    def compile_worker(folder):
+        compiler = shutil.which("g++")
+        if not compiler:
+            raise RuntimeError(
+                "G++ is missing. Install it with: "
+                "sudo pacman -S gcc"
+            )
+
+        flags = [
+            "-O2",
+            "-std=c++17",
+            "shift.cpp",
+            "-o",
+            "shift"
+        ]
+
+        subprocess.run(
+            [compiler, *flags],
+            cwd=folder,
+            check=True
+        )
+
+    3. Replace the worker executable path
+
+    Find this line in assemble():
+    python
+
+    with Popen([str(temp/'shift.exe')],stdin=PIPE,stdout=PIPE) as worker:
+
+    Replace it with:
+    python
+
+    with Popen([str(temp/'shift')],stdin=PIPE,stdout=PIPE) as worker:
+
+    4. Fix the Show ZIPs button
+
+    Find:
+    python
+
+    os.startfile(str(ROOT))
+
+    Replace it with:
+    python
+
+    subprocess.Popen(["xdg-open", str(ROOT)])
+
+    This opens the output folder using your Linux file manager.
+    5. Run the script
+
+    Activate your environment:
+    bash
+
+    source ~/malon-env/bin/activate
+
+    Navigate to the folder containing the Python script and run:
+    bash
+
+    python malon.py
+
+    Replace malon.py with the actual filename.
+    One important additional issue
+
+    Your script uses:
+    python
+
+    from compression import zstd
+
+    This is not necessarily provided by the zstandard package. Depending on the contents of your download, you may need a separate compression module.
+
+    Also, the script expects these files and folders to remain alongside it:
+
+        Data/assets.json
+
+        Data/Changes/
+
+        Data/Mod/
+
+        Data/Dialogue/
+
+        Data/Edits/
+
+        Data/shift.cpp
+
+        credits.txt
+
+    Don't move the Python script away from these files.
+
+    My recommendation: Before making all these changes, let's check one thing:
+
+    Can you show me the contents of the Data folder, especially whether shift.cpp and the compression module are included?
+
+    I want to make sure we get the entire Malon builder working on Arch, not just get past the first error.
+
+    now I get command shift returned non zero exit status 1
+
+    Good, we've got past the Windows-specific compiler issue. Now the Linux compiler (g++) is being called, but compilation of shift.cpp is failing.
+
+    The error:
+    text
+
+    Command 'shift' returned non-zero exit status 1
+
+    means the compiler encountered an error. We need to see the actual compiler output to identify it.
+    1. Check that G++ works
+
+    Run:
+    bash
+
+    g++ --version
+
+    Then check that the source file exists:
+    bash
+
+    ls -l Data/shift.cpp
+
+    2. Compile manually to see the error
+
+    Navigate to the folder containing Data/shift.cpp (or the temporary folder if the script has copied it there).
+
+    Run:
+    bash
+
+    g++ -O2 -std=c++17 shift.cpp -o shift
+
+    This should show the actual compilation error.
+    3. Send me the output
+
+    Please copy the complete terminal output, especially lines containing:
+
+        fatal error
+
+        error:
+
+        undefined reference
+
+        No such file or directory
+
+    Important: Don't change anything else in the script yet.
+
+    The likely issue is a Windows-specific dependency or compiler assumption inside shift.cpp. Once I see that file or the compiler errors, I can help adapt the C++ worker for Arch Linux.
+
+    ~
+    ❯ g++ --version
+    g++ (GCC) 16.2.1 20261122
+    Copyright (C) 2026 Free Software Foundation, Inc.
+    This is free software; see the source for copying conditions.  There is NO
+    warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+    ~
+    ❯ ls -l Data/shift.cpp
+    "Data/shift.cpp": No such file or directory (os error 2)
+
+    ~
+    ❯
+
+    Great, G++ is installed and working. The problem is that you're looking in the wrong directory, or the shift.cpp file isn't where expected.
+
+    Your Python script contains this line:
+    python
+
+    shutil.copyfile(voice/'shift.cpp',temp/'shift.cpp')
+
+    Here, voice is set to:
+    python
+
+    voice=HERE
+
+    And HERE is defined as:
+    python
+
+    ROOT=Path(__file__).resolve().parent
+    HERE=ROOT/'Data'
+
+    Therefore, the script expects shift.cpp inside the Data folder next to the Python script.
+    1. Find shift.cpp
+
+    From your terminal, run:
+    bash
+
+    find ~ -name shift.cpp 2>/dev/null
+
+    2. Check your download folder
+
+    Run:
+    bash
+
+    find ~ -name assets.json 2>/dev/null
+
+    The assets.json file should also be inside Data.
+    3. Show me the results
+
+    Paste the output of both commands.
+
+    If shift.cpp cannot be found, we need to locate the complete Malon download. Don't create an empty shift.cpp or download a random replacement.
+
+    Once we locate the correct files, we can fix the compiler issue properly.
+
+    ~
+    ❯ find ~ -name shift.cpp 2>/dev/null
+    /home/user/Downloads/malon/Malon - Daughter of Hyrule 1.00/Data/shift.cpp
+
+    ~
+    ❯ find ~ -name assets.json 2>/dev/null
+    /home/user/.config/heroic/legendaryConfig/legendary/assets.json
+    /home/user/Downloads/malon/Malon - Daughter of Hyrule 1.00/Data/assets.json
+
+    Excellent! Your Malon download is complete. Both required files exist.
+
+    The issue is simply that your terminal is currently in your home directory (~), not the Malon folder.
+    1. Navigate to the Malon folder
+
+    Copy and run:
+    bash
+
+    cd "$HOME/Downloads/malon/Malon - Daughter of Hyrule 1.00"
+
+    2. Verify the files
+
+    Run:
+    bash
+
+    ls -l Data/shift.cpp Data/assets.json
+
+    Both files should appear.
+    3. Check the C++ compiler manually
+
+    Run:
+    bash
+
+    g++ -O2 -std=c++17 Data/shift.cpp -o /tmp/malon-shift
+
+    This time, if compilation fails, we'll see the actual error.
+    4. Tell me what happens
+
+        If there is no output, compilation succeeded.
+
+        If there are errors, copy and paste the complete output here.
+
+    Important: Don't run the builder again just yet. Let's first make sure shift.cpp compiles successfully on Arch Linux.
+
+    ❯ cd "$HOME/Downloads/malon/Malon - Daughter of Hyrule 1.00"
+
+    ~/Downloads/malon/Malon - Daughter of Hyrule 1.00
+    ❯ ls -l Data/shift.cpp Data/assets.json
+    .rw-r--r-- 240k user 19 Dez 20:37  Data/assets.json
+    .rw-r--r--  15k user 19 Dez 20:37  Data/shift.cpp
+
+    ~/Downloads/malon/Malon - Daughter of Hyrule 1.00
+    ❯ python '/home/user/Downloads/malon/Malon - Daughter of Hyrule 1.00/Malon_Daughter_of_Hyrule.py'
+    shift.cpp:11:10: fatal error: io.h: No such file or directory
+       11 | #include <io.h>
+          |          ^~~~~~
+    compilation terminated.
+    shift.cpp:11:10: fatal error: io.h: No such file or directory
+       11 | #include <io.h>
+          |          ^~~~~~
+    compilation terminated.
+
+    ~/Downloads/malon/Malon - Daughter of Hyrule 1.00 29s
+    ❯
+
+    Perfect! Now we have the actual problem.
+
+    shift.cpp includes a Windows-specific header:
+    cpp
+
+    #include <io.h>
+
+    Linux doesn't provide io.h. We need to adapt the C++ worker to use Linux-compatible headers and functions.
+    1. Open shift.cpp
+
+    From your Malon folder, run:
+    bash
+
+    nano Data/shift.cpp
+
+    2. Find the Windows-specific includes
+
+    Near the top, you'll see something similar to:
+    cpp
+
+    #include <io.h>
+    #include <fcntl.h>
+    #include <windows.h>
+
+    We need to inspect the actual file before changing anything.
+    3. Show me the first 80 lines
+
+    Run:
+    bash
+
+    sed -n '1,80p' Data/shift.cpp
+
+    Also run:
+    bash
+
+    grep -nE '(_read|_write|_setmode|_fileno|_O_BINARY|io\.h|windows\.h|Sleep|DWORD|HANDLE)' Data/shift.cpp
+
+    Paste both outputs here.
+
+    Why? The worker communicates with Python through binary stdin/stdout. Simply deleting io.h might make compilation proceed but break binary communication. We need to replace the Windows-specific functions correctly with their Linux equivalents.
+
+    Once I see those lines, I'll give you an exact patch for Arch Linux.
+
+    /Downloads/malon/Malon - Daughter of Hyrule 1.00
+    ❯ sed -n '1,80p' Data/shift.cpp
+    // Binary worker for independent, duration-preserving pitch shifts of Nintendo DSP frames.
+    #include <algorithm>
+    #include <array>
+    #include <cmath>
+    #include <cstdint>
+    #include <cstdio>
+    #include <limits>
+    #include <vector>
+
+    #include <fcntl.h>
+    #include <io.h>
+
+    namespace {
+    constexpr int samplesPerFrame = 14;
+    constexpr int bytesPerFrame = 8;
+    constexpr double pi = 3.14159265358979323846;
+    using Sample = std::int16_t;
+    using Bytes = std::vector<std::uint8_t>;
+    using Signal = std::vector<float>;
+
+    struct Request {
+        std::uint32_t count, rate, channels, cents;
+    };
+
+    struct Codec {
+        std::array<Sample, 16> coefficients;
+        Sample previous, older;
+    };
+    static_assert(sizeof(Request) == 16 && sizeof(Codec) == 36);
+
+    int clipSample(int x) {
+        return std::clamp(x, -32768, 32767);
+    }
+
+    int reconstructed(int prediction, int nibble, int scale) {
+        return clipSample((prediction + nibble * scale + 1024) >> 11);
+    }
+
+    Signal decode(const Bytes& encoded, std::size_t count, const Codec& codec) {
+        Signal pcm(count);
+        int previous = codec.previous;
+        int older = codec.older;
+        for (std::size_t base = 0; base < count; base += samplesPerFrame) {
+            const auto offset = (base / samplesPerFrame) * bytesPerFrame;
+            const auto header = encoded[offset];
+            const int coefficient = 2 * (header >> 4);
+            if (coefficient >= static_cast<int>(codec.coefficients.size())) return {};
+            const int scale = 2048 << (header & 15);
+            for (std::size_t i = 0; i < samplesPerFrame && i + base < count; ++i) {
+                const int pair = encoded[offset + 1 + i / 2];
+                int nibble = (i % 2 ? pair : pair >> 4) & 15;
+                if (nibble >= 8) nibble -= 16;
+                const int prediction = codec.coefficients[coefficient] * previous
+                                     + codec.coefficients[coefficient + 1] * older;
+                const int sample = reconstructed(prediction, nibble, scale);
+                pcm[base + i] = static_cast<float>(sample);
+                older = previous;
+                previous = sample;
+            }
+        }
+        return pcm;
+    }
+
+    Bytes encode(const Signal& desired, const Codec& codec) {
+        Bytes data((desired.size() + samplesPerFrame - 1) / samplesPerFrame * bytesPerFrame);
+        int previous = codec.previous;
+        int older = codec.older;
+        for (std::size_t base = 0; base < desired.size(); base += samplesPerFrame) {
+            const int count = static_cast<int>(std::min<std::size_t>(samplesPerFrame, desired.size() - base));
+            std::array<int, samplesPerFrame> target{};
+            for (int i = 0; i < count; ++i) target[i] = clipSample(static_cast<int>(std::lround(desired[base + i])));
+
+            std::int64_t bestError = std::numeric_limits<std::int64_t>::max();
+            auto bestPrevious = previous;
+            auto bestOlder = older;
+            int bestHeader = 0;
+            std::array<int, samplesPerFrame> bestNibbles{};
+            for (int predictor = 0; predictor < 8; ++predictor) {
+                const int c1 = codec.coefficients[2 * predictor];
+                const int c2 = codec.coefficients[2 * predictor + 1];
+
+    ~/Downloads/malon/Malon - Daughter of Hyrule 1.00
+    ❯ grep -nE '(_read|_write|_setmode|_fileno|_O_BINARY|io\.h|windows\.h|Sleep|DWORD|HANDLE)' Data/shift.cpp
+    11:#include <io.h>
+    287:    _setmode(_fileno(stdin), _O_BINARY);
+    288:    _setmode(_fileno(stdout), _O_BINARY);
+
+    ~/Downloads/malon/Malon - Daughter of Hyrule 1.00
+    ❯
+
+    Great! This is an easy compatibility fix. Your shift.cpp only uses Windows-specific functions to switch stdin/stdout into binary mode.
+
+    On Linux, stdin and stdout are already binary streams, so those calls aren't needed.
+    1. Edit shift.cpp
+
+    Open the file:
+    bash
+
+    nano Data/shift.cpp
+
+    Find these lines:
+    cpp
+
+    #include <fcntl.h>
+    #include <io.h>
+
+    Replace them with:
+    cpp
+
+    #ifndef _WIN32
+    #include <unistd.h>
+    #else
+    #include <fcntl.h>
+    #include <io.h>
+    #endif
+
+    2. Fix the binary-mode calls
+
+    Near line 287, find:
+    cpp
+
+    _setmode(_fileno(stdin), _O_BINARY);
+    _setmode(_fileno(stdout), _O_BINARY);
+
+    Replace them with:
+    cpp
+
+    #ifdef _WIN32
+    _setmode(_fileno(stdin), _O_BINARY);
+    _setmode(_fileno(stdout), _O_BINARY);
+    #endif
+
+    3. Save the file
+
+    In Nano:
+
+        Press Ctrl + O.
+
+        Press Enter.
+
+        Press Ctrl + X.
+    4. Test compilation
+
+    Run:
+    bash
+
+    g++ -O2 -std=c++17 Data/shift.cpp -o /tmp/malon-shift
+
+    Expected result
+
+    No output means compilation succeeded.
+    5. Run Malon again
+    bash
+
+    python Malon_Daughter_of_Hyrule.py
+
+    The builder should now get past the C++ compilation stage.
+
+    If another error appears, send me the complete error output. We'll continue adapting the Windows-specific parts until the builder works properly on Arch Linux.
+
+ChatGPT is AI and can make mistakes.
+Chat with ChatGPT

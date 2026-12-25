@@ -33,6 +33,10 @@ I only tested this with longshot, should work with the other major options to pl
 
 Known issues: for linux, after the mod is compiled the "show zip" button is not working, just open a file manager and look for the compiled files yourself
 
+
+I do have a precompiled version of the mod, but I dont know if I can upload it since it wasnt uploaded on the original gamebanana mod page
+
+
 All credits for making the mod go to risarei on gamebanana
 
 I only ported the mod to linux by modifying the code as gpt told me
